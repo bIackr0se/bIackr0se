@@ -40,7 +40,7 @@ def main():
     total, projects = sum(counts.values()), len(counts)
     lower = {k.lower(): v for k, v in counts.items()}
     text = open(README).read()
-    # Only counts whose link is exactly this user's merged-PR search are rewritten, outside fenced code blocks.
+    # Only counts whose link is exactly this user's merged-PR search are rewritten.
     intro_url = re.escape(f"https://github.com/search?q=author%3A{USER}+is%3Apr+is%3Amerged+-user%3A{USER}"
                           "&type=pullrequests")
     repo_query = re.escape(f"/pulls?q=is%3Apr+is%3Amerged+author%3A{USER}")
@@ -54,33 +54,13 @@ def main():
         return (f"({lower.get(m.group(1).lower(), 0)} PRs)](https://github.com/{m.group(1)}"
                 f"/pulls?q=is%3Apr+is%3Amerged+author%3A{USER})")
 
-    # CommonMark fences: up to three spaces of indent, three or more ` or ~; the closing fence uses the same
-    # character, is at least as long and carries nothing after it.
-    parts, buf, fence = [], [], None
-    for line in text.splitlines(keepends=True):
-        m = re.match(r" {0,3}(`{3,}|~{3,})", line)
-        if fence is None and m and not (m.group(1)[0] == "`" and "`" in line[m.end():]):
-            parts.append("".join(buf)); buf, fence = [line], m.group(1)
-        elif fence is not None:
-            buf.append(line)
-            c = re.match(r" {0,3}(`{3,}|~{3,})[ \t]*\r?\n?$", line)
-            if c and c.group(1)[0] == fence[0] and len(c.group(1)) >= len(fence) and len(buf) > 1:
-                parts.append("".join(buf)); buf, fence = [], None
-        else:
-            buf.append(line)
-    if fence is None:
-        parts.append("".join(buf))
-    else:
-        parts.append("".join(buf)); parts.append("")  # an unclosed fence runs to the end and stays unchanged
-    intro_done = False
-    for k in range(0, len(parts), 2):
-        if not intro_done and intro.search(parts[k]):
-            parts[k] = intro.sub(lambda m: re.sub(r"\[\d+ ", f"[{total} ",
-                                                  re.sub(r"span \d+ ", f"span {projects} ", m.group(0))),
-                                 parts[k], count=1)
-            intro_done = True
-        parts[k] = per_repo.sub(fix_repo, parts[k])
-    new = "".join(parts)
+    # This README has no code blocks. Rather than parse Markdown, refuse one that has a fence marker anywhere or
+    # a line break other than "\n", so no count inside example code can be rewritten by mistake.
+    if re.search(r"```|~~~", text) or any(ch in text for ch in "\r\v\f\x1c\x1d\x1e\x85\u2028\u2029"):
+        sys.exit("README has a code fence or an unusual line break; counts left unchanged")
+    new = intro.sub(lambda m: re.sub(r"\[\d+ ", f"[{total} ", re.sub(r"span \d+ ", f"span {projects} ", m.group(0))),
+                    text, count=1)
+    new = per_repo.sub(fix_repo, new)
     print(f"{total} merged PRs in {projects} projects")
     if new == text:
         print("README already current")
