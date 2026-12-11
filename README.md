@@ -1,6 +1,6 @@
 <a href="https://biackr0se.github.io/"><img src="assets/header.svg" alt="Jaafer Rahmani. AI red teaming and security engineering." width="100%"></a>
 
-I found and reported [3 vulnerabilities](#disclosed-and-fixed), including a flaw in Spring AI that let one user read and delete other users' documents. My [70 merged upstream pull requests](https://github.com/search?q=author%3AbIackr0se+is%3Apr+is%3Amerged+-user%3AbIackr0se&type=pullrequests) span 13 projects, including PyRIT, cantools and Scapy. I have written [12 peer-reviewed papers](#research) with my coauthors.
+I found and reported [3 vulnerabilities](#disclosed-and-fixed), including a flaw in Spring AI that let one user read and delete other users' documents. My [100 merged upstream pull requests](https://github.com/search?q=author%3AbIackr0se+is%3Apr+is%3Amerged+-user%3AbIackr0se&type=pullrequests) span 16 projects, including PyRIT, cantools and Scapy. I have written [12 peer-reviewed papers](#research) with my coauthors.
 
 [Website](https://biackr0se.github.io/) · [LinkedIn](https://www.linkedin.com/in/jaafer-rahmani/) · [ORCID](https://orcid.org/0009-0008-0975-2301) · [Email](mailto:jaafer.rahmani@owasp.org)
 
@@ -12,10 +12,10 @@ I found and reported [3 vulnerabilities](#disclosed-and-fixed), including a flaw
 
 ## Merged upstream
 
-- **[PyRIT (26 PRs)](https://github.com/microsoft/PyRIT/pulls?q=is%3Apr+is%3Amerged+author%3AbIackr0se).** I fixed a scorer that counted an echo of an encoded prompt as a successful decode. Other changes detect command substitution in shell output and OpenPGP private key blocks in the credential-leak scorer.
-- **[cantools (16 PRs)](https://github.com/cantools/cantools/pulls?q=is%3Apr+is%3Amerged+author%3AbIackr0se).** I fixed DBC export so it preserves CAN FD frames from ARXML and in-code databases. I also fixed C code generation for signal names that are C keywords.
+- **[PyRIT (37 PRs)](https://github.com/microsoft/PyRIT/pulls?q=is%3Apr+is%3Amerged+author%3AbIackr0se).** I fixed a scorer that counted an echo of an encoded prompt as a successful decode. Other changes detect command substitution in shell output and OpenPGP private key blocks in the credential-leak scorer.
+- **[cantools (18 PRs)](https://github.com/cantools/cantools/pulls?q=is%3Apr+is%3Amerged+author%3AbIackr0se).** I fixed DBC export so it preserves CAN FD frames from ARXML and in-code databases. I also fixed C code generation for signal names that are C keywords.
 - **[Scapy (11 PRs)](https://github.com/secdev/scapy/pulls?q=is%3Apr+is%3Amerged+author%3AbIackr0se).** I fixed the RPL parser so it reads every control option in a packet. I also corrected PROFINET alarm parsing and the Modbus Report Slave ID byte count.
-- **[opcua-asyncio (4 PRs)](https://github.com/FreeOpcUa/opcua-asyncio/pulls?q=is%3Apr+is%3Amerged+author%3AbIackr0se).** I fixed a swap between send and receive buffer sizes in the OPC UA handshake and made the library write the optional-field mask of a `LogRecord`.
+- **[opcua-asyncio (8 PRs)](https://github.com/FreeOpcUa/opcua-asyncio/pulls?q=is%3Apr+is%3Amerged+author%3AbIackr0se).** I fixed a swap between send and receive buffer sizes in the OPC UA handshake and made the library write the optional-field mask of a `LogRecord`.
 
 Other fixes make pymodbus send each UDP reply to the address the request came from and let TruffleHog scan Git diffs at shallow clone boundaries. [All merged pull requests](https://github.com/search?q=author%3AbIackr0se+is%3Apr+is%3Amerged+-user%3AbIackr0se&type=pullrequests)
 
