@@ -39,7 +39,7 @@ def main():
     counts = search()
     total, projects = sum(counts.values()), len(counts)
     lower = {k.lower(): v for k, v in counts.items()}
-    text = open(README).read()
+    text = open(README, newline="").read()
     # Only counts whose link is exactly this user's merged-PR search are rewritten.
     intro_url = re.escape(f"https://github.com/search?q=author%3A{USER}+is%3Apr+is%3Amerged+-user%3A{USER}"
                           "&type=pullrequests")
@@ -68,7 +68,7 @@ def main():
     if "--check" in sys.argv:
         print("README is out of date")
         return 1
-    open(README, "w").write(new)
+    open(README, "w", newline="").write(new)
     print("README updated")
     return 0
 
