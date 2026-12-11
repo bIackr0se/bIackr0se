@@ -54,7 +54,24 @@ def main():
         return (f"({lower.get(m.group(1).lower(), 0)} PRs)](https://github.com/{m.group(1)}"
                 f"/pulls?q=is%3Apr+is%3Amerged+author%3A{USER})")
 
-    parts = re.split(r"(^(?:```|~~~).*?^(?:```|~~~)[^\n]*$)", text, flags=re.M | re.S)
+    # CommonMark fences: up to three spaces of indent, three or more ` or ~; the closing fence uses the same
+    # character, is at least as long and carries nothing after it.
+    parts, buf, fence = [], [], None
+    for line in text.splitlines(keepends=True):
+        m = re.match(r" {0,3}(`{3,}|~{3,})", line)
+        if fence is None and m and not (m.group(1)[0] == "`" and "`" in line[m.end():]):
+            parts.append("".join(buf)); buf, fence = [line], m.group(1)
+        elif fence is not None:
+            buf.append(line)
+            c = re.match(r" {0,3}(`{3,}|~{3,})[ \t]*\r?\n?$", line)
+            if c and c.group(1)[0] == fence[0] and len(c.group(1)) >= len(fence) and len(buf) > 1:
+                parts.append("".join(buf)); buf, fence = [], None
+        else:
+            buf.append(line)
+    if fence is None:
+        parts.append("".join(buf))
+    else:
+        parts.append("".join(buf)); parts.append("")  # an unclosed fence runs to the end and stays unchanged
     intro_done = False
     for k in range(0, len(parts), 2):
         if not intro_done and intro.search(parts[k]):
