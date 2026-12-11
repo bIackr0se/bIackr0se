@@ -33,7 +33,7 @@ Of my 12 peer-reviewed papers, 10 are published and 2 are to appear.
 - [KEYSER: Stateful Adversarial Campaign Evaluation of ML-Based Intrusion Detection in Industrial Automation](https://doi.org/10.1109/ETFA68377.2026.11724909). *IEEE ETFA 2026.*
 - [Adversarial Robustness Evaluation of a Multi-Layer OT Intrusion Detection System via Automated C2 Red Teaming](https://doi.org/10.1109/ETFA68377.2026.11725122). *IEEE ETFA 2026.*
 - [Characterizing Domain Shift in PROFINET Intrusion Detection: A Multi-Site Ground-Truth Evaluation](https://doi.org/10.1109/WFCS67029.2026.11511604). *IEEE WFCS 2026.*
-- [CoAnalyst: An Agentic LLM-Based Cybersecurity Analyst for Industrial Control Systems](https://doi.org/10.1109/WFCS67029.2026.11511585). *IEEE WFCS 2026.*
+- [CoAnalyst: An Agentic, LLM-Based Cybersecurity Analyst for Industrial Control Systems](https://doi.org/10.1109/WFCS67029.2026.11511585). *IEEE WFCS 2026.*
 - [An Integrated Testbed for MITRE-Mapped Attack Emulation in Industrial Control Networks](https://doi.org/10.3390/s26113514). *MDPI Sensors 2026.*
 - [An Operational Hybrid SIEM Framework for OT Anomaly Detection](https://doi.org/10.3390/s26103155). *MDPI Sensors 2026.*
 - [A SIEM-Based Framework for Multi-Layer Data Collection and Anomaly Detection in OT Networks](https://doi.org/10.1109/IDAACS68557.2025.11322203). *IEEE IDAACS 2025.*
@@ -46,6 +46,6 @@ Of my 12 peer-reviewed papers, 10 are published and 2 are to appear.
 <a href="https://biackr0se.github.io/tank-lab/"><img src="assets/tank-lab.jpg" alt="Tank Lab during a stealthy attack: the physics check has tripped the pump while the ML intrusion detector still reads 0.01, normal." width="100%"></a>
 
 - **[tank-lab](https://github.com/bIackr0se/tank-lab).** A Modbus attack overflows a simulated water tank while the ML intrusion detector reports normal. A physics check on the flow meters catches it. [Live demo](https://biackr0se.github.io/tank-lab/)
-- **[AutoMCP](https://github.com/bIackr0se/AutoMCP).** This repository contains the code for CoAnalyst, the LangGraph analyst from our IEEE WFCS 2026 paper. It triages industrial and IT alerts with human review.
+- **[CoAnalyst](https://github.com/bIackr0se/CoAnalyst).** This LangGraph analyst from our IEEE WFCS 2026 paper triages industrial and IT alerts and holds its standby verdicts for human review.
 - **[codex-repair-shop](https://github.com/bIackr0se/codex-repair-shop).** Each episode takes one broken AI agent, scans it, fixes it and proves the fix with tests.
 - **[agentarium](https://github.com/bIackr0se/agentarium).** This local, read-only tool shows what AI agents did across projects and the evidence behind each result.
