@@ -40,17 +40,30 @@ def main():
     total, projects = sum(counts.values()), len(counts)
     lower = {k.lower(): v for k, v in counts.items()}
     text = open(README).read()
-    # Only counts whose link is exactly this user's merged-PR search are rewritten; any other count stays.
+    # Only counts whose link is exactly this user's merged-PR search are rewritten, outside fenced code blocks.
     intro_url = re.escape(f"https://github.com/search?q=author%3A{USER}+is%3Apr+is%3Amerged+-user%3A{USER}"
                           "&type=pullrequests")
     repo_query = re.escape(f"/pulls?q=is%3Apr+is%3Amerged+author%3A{USER}")
-    new = re.sub(r"My \[\d+ merged upstream pull requests\]\(" + intro_url + r"\) span \d+ projects",
-                 lambda m: re.sub(r"\[\d+ ", f"[{total} ", re.sub(r"span \d+ ", f"span {projects} ", m.group(0))),
-                 text, count=1)
-    new = re.sub(r"\(\d+ PRs\)\]\(https://github\.com/([^/?#)]+/[^/?#)]+)" + repo_query + r"\)",
-                 lambda m: f"({lower.get(m.group(1).lower(), 0)} PRs)](https://github.com/{m.group(1)}"
-                           f"/pulls?q=is%3Apr+is%3Amerged+author%3A{USER})",
-                 new)
+    intro = re.compile(r"My \[\d+ merged upstream pull requests\]\(" + intro_url + r"\) span \d+ projects")
+    per_repo = re.compile(r"\(\d+ PRs\)\]\(https://github\.com/(?!\.\.?/)([^/?#)]+/(?!\.\.?/)[^/?#)]+)" +
+                          repo_query + r"\)")
+
+    def fix_repo(m):
+        if m.group(1).split("/")[1] in (".", ".."):
+            return m.group(0)
+        return (f"({lower.get(m.group(1).lower(), 0)} PRs)](https://github.com/{m.group(1)}"
+                f"/pulls?q=is%3Apr+is%3Amerged+author%3A{USER})")
+
+    parts = re.split(r"(^(?:```|~~~).*?^(?:```|~~~)[^\n]*$)", text, flags=re.M | re.S)
+    intro_done = False
+    for k in range(0, len(parts), 2):
+        if not intro_done and intro.search(parts[k]):
+            parts[k] = intro.sub(lambda m: re.sub(r"\[\d+ ", f"[{total} ",
+                                                  re.sub(r"span \d+ ", f"span {projects} ", m.group(0))),
+                                 parts[k], count=1)
+            intro_done = True
+        parts[k] = per_repo.sub(fix_repo, parts[k])
+    new = "".join(parts)
     print(f"{total} merged PRs in {projects} projects")
     if new == text:
         print("README already current")
