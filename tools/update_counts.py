@@ -40,10 +40,14 @@ def main():
     total, projects = sum(counts.values()), len(counts)
     lower = {k.lower(): v for k, v in counts.items()}
     text = open(README).read()
-    new = re.sub(r"My \[\d+ merged upstream pull requests\](\([^)]*\) span )\d+ projects",
+    # Only text whose link is this user's own merged-PR search is rewritten, so quoted or unrelated counts stay.
+    own = re.escape(f"author%3A{USER}")
+    new = re.sub(r"My \[\d+ merged upstream pull requests\](\(https://github\.com/search\?q=" + own +
+                 r"[^)]*\) span )\d+ projects",
                  lambda m: f"My [{total} merged upstream pull requests]{m.group(1)}{projects} projects", text, count=1)
-    new = re.sub(r"\(\d+ PRs\)\]\(https://github\.com/([^/]+/[^/]+)/pulls",
-                 lambda m: f"({lower.get(m.group(1).lower(), 0)} PRs)](https://github.com/{m.group(1)}/pulls", new)
+    new = re.sub(r"\(\d+ PRs\)\]\(https://github\.com/([^/]+/[^/]+)/pulls(\?[^)]*" + own + r"[^)]*)\)",
+                 lambda m: f"({lower.get(m.group(1).lower(), 0)} PRs)](https://github.com/{m.group(1)}/pulls{m.group(2)})",
+                 new)
     print(f"{total} merged PRs in {projects} projects")
     if new == text:
         print("README already current")
