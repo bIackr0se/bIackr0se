@@ -40,8 +40,8 @@ def main():
     total, projects = sum(counts.values()), len(counts)
     lower = {k.lower(): v for k, v in counts.items()}
     text = open(README).read()
-    new = re.sub(r"My \[\d+ merged upstream pull requests\]", f"My [{total} merged upstream pull requests]", text)
-    new = re.sub(r"(merged upstream pull requests\]\([^)]*\) span )\d+( projects)", rf"\g<1>{projects}\g<2>", new)
+    new = re.sub(r"My \[\d+ merged upstream pull requests\](\([^)]*\) span )\d+ projects",
+                 lambda m: f"My [{total} merged upstream pull requests]{m.group(1)}{projects} projects", text, count=1)
     new = re.sub(r"\(\d+ PRs\)\]\(https://github\.com/([^/]+/[^/]+)/pulls",
                  lambda m: f"({lower.get(m.group(1).lower(), 0)} PRs)](https://github.com/{m.group(1)}/pulls", new)
     print(f"{total} merged PRs in {projects} projects")
