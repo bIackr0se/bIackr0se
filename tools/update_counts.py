@@ -43,10 +43,10 @@ def search():
 def main():
     counts, rows = search()
     prs_json = json.dumps(rows, ensure_ascii=False, indent=0) + "\n"
-    old_json = open(PRS).read() if os.path.exists(PRS) else ""
+    old_json = open(PRS, encoding="utf-8").read() if os.path.exists(PRS) else ""
     total, projects = sum(counts.values()), len(counts)
     lower = {k.lower(): v for k, v in counts.items()}
-    text = open(README, newline="").read()
+    text = open(README, encoding="utf-8", newline="").read()
     # Only counts whose link is exactly this user's merged-PR search are rewritten.
     intro_url = re.escape(f"https://github.com/search?q=author%3A{USER}+is%3Apr+is%3Amerged+-user%3A{USER}"
                           "&type=pullrequests")
@@ -76,10 +76,10 @@ def main():
         print("README or assets/prs.json is out of date")
         return 1
     if new != text:
-        open(README, "w", newline="").write(new)
+        open(README, "w", encoding="utf-8", newline="").write(new)
         print("README updated")
     if prs_json != old_json:
-        open(PRS, "w").write(prs_json)
+        open(PRS, "w", encoding="utf-8").write(prs_json)
         print(f"assets/prs.json updated ({len(rows)} pull requests)")
     return 0
 
