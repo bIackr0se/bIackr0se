@@ -19,8 +19,9 @@ jobs:
         run: python3 tools/update_counts.py
       - name: Commit if changed
         run: |
-          if git diff --quiet README.md; then exit 0; fi
+          git add README.md assets/prs.json
+          if git diff --cached --quiet; then exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update merged PR counts"
+          git commit -m "Update merged PR counts"
           git push
