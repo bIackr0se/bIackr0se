@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Rewrite the merged pull request counts in README.md from the GitHub search API.
+"""Rewrite the merged pull request counts in README.md from the GitHub search API, and write the same pull
+requests to assets/prs.json, which the story page on biackr0se.github.io reads at build time.
 
 Counts merged PRs by bIackr0se in repositories he does not own, leaving out a personal setup repo, benchmark entries
 and a hackathon team repo (EXCLUDE). Updates the total and project count in the intro and each "**[Name (N PRs)](.../owner/repo/
@@ -10,10 +11,11 @@ import collections, json, os, re, sys, urllib.request
 USER = "bIackr0se"
 EXCLUDE = {"ercodex/ByteLogEnv", "lefttosolve2/open-math-agents", "Brcmkrk/START-Zurich-2026"}
 README = os.path.join(os.path.dirname(__file__), "..", "README.md")
+PRS = os.path.join(os.path.dirname(__file__), "..", "assets", "prs.json")
 
 
 def search():
-    counts, page, seen, total = collections.Counter(), 1, 0, None
+    counts, rows, page, seen, total = collections.Counter(), [], 1, 0, None
     while True:
         q = f"author:{USER}+is:pr+is:merged+-user:{USER}"
         req = urllib.request.Request(f"https://api.github.com/search/issues?q={q}&per_page=100&page={page}",
@@ -28,15 +30,20 @@ def search():
             repo = item["repository_url"].split("/repos/", 1)[1]
             if repo not in EXCLUDE:
                 counts[repo] += 1
+                merged = (item.get("pull_request") or {}).get("merged_at") or item["closed_at"]
+                rows.append({"t": item["title"], "r": repo.split("/")[1], "o": repo, "d": merged[:10],
+                             "u": item["html_url"]})
         if len(data["items"]) < 100:
             if seen != total:
                 sys.exit(f"search listed {seen} of {total} results; README left unchanged")
-            return counts
+            return counts, sorted(rows, key=lambda r: (r["d"], r["u"]))
         page += 1
 
 
 def main():
-    counts = search()
+    counts, rows = search()
+    prs_json = json.dumps(rows, ensure_ascii=False, indent=0) + "\n"
+    old_json = open(PRS).read() if os.path.exists(PRS) else ""
     total, projects = sum(counts.values()), len(counts)
     lower = {k.lower(): v for k, v in counts.items()}
     text = open(README, newline="").read()
@@ -62,14 +69,18 @@ def main():
                     text, count=1)
     new = per_repo.sub(fix_repo, new)
     print(f"{total} merged PRs in {projects} projects")
-    if new == text:
-        print("README already current")
+    if new == text and prs_json == old_json:
+        print("README and assets/prs.json already current")
         return 0
     if "--check" in sys.argv:
-        print("README is out of date")
+        print("README or assets/prs.json is out of date")
         return 1
-    open(README, "w", newline="").write(new)
-    print("README updated")
+    if new != text:
+        open(README, "w", newline="").write(new)
+        print("README updated")
+    if prs_json != old_json:
+        open(PRS, "w").write(prs_json)
+        print(f"assets/prs.json updated ({len(rows)} pull requests)")
     return 0
 
 
