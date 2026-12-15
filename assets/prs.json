@@ -698,5 +698,12 @@
 "o": "promptfoo/promptfoo",
 "d": "2026-12-10",
 "u": "https://github.com/promptfoo/promptfoo/pull/12494"
+},
+{
+"t": "kcd: read and write the fd attribute of a message",
+"r": "cantools",
+"o": "cantools/cantools",
+"d": "2026-12-14",
+"u": "https://github.com/cantools/cantools/pull/919"
 }
 ]
