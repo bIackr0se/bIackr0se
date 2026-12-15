@@ -114,6 +114,9 @@ class UpdaterTest(unittest.TestCase):
         code, after = self.run_updater(f"{intro(91, 12)}\n".encode(), pages=pages)
         self.assertEqual(code, 0)
         self.assertEqual(after.decode(), f"{intro(3, 2)}\n")
+        # The exported list names the exact repositories, so dropping any other one instead is caught too.
+        rows = json.loads((self.root / "assets" / "prs.json").read_text(encoding="utf-8"))
+        self.assertEqual(sorted(r["o"] for r in rows), ["other/upstream", "someone/start-kit", "someone/start-kit"])
 
     def test_other_authors_counts_are_kept(self):
         """4bfa7de, 4c50c8b, fd10590: counts linked to someone else's search were rewritten."""
