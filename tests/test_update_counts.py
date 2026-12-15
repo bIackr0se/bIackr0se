@@ -79,7 +79,8 @@ class UpdaterTest(unittest.TestCase):
     def test_fenced_readmes_are_refused(self):
         """4000e25, 6844378, b462a10: counts inside fenced code were rewritten."""
         body = f"{intro(91, 12)}\n"
-        for fence in [f"  ```\n{body}  ```\n",                           # indented fence
+        for fence in [f"~~~\n{body}~~~\n",                               # tilde fence alone
+                      f"  ```\n{body}  ```\n",                           # indented fence
                       f"```\n~~~\n{body}```\n",                           # other marker inside a fence
                       f"````\n```\n{body}````\n",                         # shorter marker inside a longer fence
                       f"- item\n  ```\n  {body}- next {intro(22, 5)}\n",  # unclosed fence in a list
@@ -107,10 +108,12 @@ class UpdaterTest(unittest.TestCase):
 
     def test_only_exact_excluded_repos_are_dropped(self):
         """4377d76: a repo with "start" in its name was dropped like the hackathon repo."""
-        pages = [[item("someone/start-kit"), item("other/upstream"), item("Brcmkrk/START-Zurich-2026")]]
+        # Two start-kit PRs, one hackathon PR, one other: dropping the wrong repo gives 2 in 2, not 3 in 2.
+        pages = [[item("someone/start-kit", 1), item("someone/start-kit", 2), item("Brcmkrk/START-Zurich-2026"),
+                  item("other/upstream")]]
         code, after = self.run_updater(f"{intro(91, 12)}\n".encode(), pages=pages)
         self.assertEqual(code, 0)
-        self.assertEqual(after.decode(), f"{intro(2, 2)}\n")
+        self.assertEqual(after.decode(), f"{intro(3, 2)}\n")
 
     def test_other_authors_counts_are_kept(self):
         """4bfa7de, 4c50c8b, fd10590: counts linked to someone else's search were rewritten."""
@@ -119,10 +122,11 @@ class UpdaterTest(unittest.TestCase):
         kept = [f"> {intro(9, 7, other)}", f"> {intro(100, 16, team)}",
                 repo_line(37, PYRIT_URL + "-team"), repo_line(37, PYRIT_URL + "&note=x"),
                 repo_line(37, PYRIT_URL.replace(f"author%3A{USER}", f"-author%3A{USER}"))]
-        readme = "\n\n".join([intro(91, 12)] + kept) + "\n"
+        # The other links come first, so an updater that matched any author would rewrite them before JR's intro.
+        readme = "\n\n".join(kept + [intro(91, 12)]) + "\n"
         code, after = self.run_updater(readme.encode())
         self.assertEqual(code, 0)
-        self.assertEqual(after.decode(), "\n\n".join([intro(6, 3)] + kept) + "\n")
+        self.assertEqual(after.decode(), "\n\n".join(kept + [intro(6, 3)]) + "\n")
 
     def test_dot_segment_link_is_kept(self):
         """b462a10: a link through /microsoft/../pulls became 0 PRs."""
