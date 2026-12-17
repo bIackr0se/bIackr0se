@@ -705,5 +705,12 @@
 "o": "cantools/cantools",
 "d": "2026-12-14",
 "u": "https://github.com/cantools/cantools/pull/919"
+},
+{
+"t": "fix(server): historize string, GUID and opaque NodeIds in HistorySQLite",
+"r": "opcua-asyncio",
+"o": "FreeOpcUa/opcua-asyncio",
+"d": "2026-12-17",
+"u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2161"
 }
 ]
