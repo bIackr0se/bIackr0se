@@ -1,6 +1,6 @@
 <a href="https://biackr0se.github.io/"><img src="assets/header.svg" alt="Jaafer Rahmani. AI red teaming and security engineering." width="100%"></a>
 
-I found and reported [3 vulnerabilities](#disclosed-and-fixed), including a flaw in Spring AI that let one user read and delete other users' documents. My [102 merged upstream pull requests](https://github.com/search?q=author%3AbIackr0se+is%3Apr+is%3Amerged+-user%3AbIackr0se&type=pullrequests) span 16 projects, including PyRIT, cantools and Scapy. I have written [12 peer-reviewed papers](#research) with my coauthors.
+I found and reported [3 vulnerabilities](#disclosed-and-fixed), including a flaw in Spring AI that let one user read and delete other users' documents. My [102 merged upstream pull requests](https://github.com/search?q=author%3AbIackr0se+is%3Apr+is%3Amerged+-user%3AbIackr0se&type=pullrequests) span 16 projects, including PyRIT, cantools and Scapy. I have written [13 peer-reviewed papers](#research) with my coauthors.
 
 [Website](https://biackr0se.github.io/) · [Interactive story](https://biackr0se.github.io/story/) · [LinkedIn](https://www.linkedin.com/in/jaafer-rahmani/) · [ORCID](https://orcid.org/0009-0008-0975-2301) · [Email](mailto:jaafer.rahmani@owasp.org)
 
@@ -21,10 +21,11 @@ Other fixes make pymodbus send each UDP reply to the address the request came fr
 
 ## Research
 
-Of my 12 peer-reviewed papers, 10 are published and 2 are to appear.
+Of my 13 peer-reviewed papers, 10 are published and 3 are to appear.
 
 ### To appear
 
+- How Preprocessing Shapes the Transfer and Evasion of Modbus Anomaly Detectors. *ICGHIT 2027, with ITS Surabaya.* Clipping a Modbus autoencoder's inputs only when it scores traffic repaired its transfer from the Offenburg site to the REIDI site (AUC from 0.111 to 0.935); however, a mimicry attacker who replays a normal client's requests lowered the repaired detector's AUC to between 0.44 and 0.63.
 - [When the Analyst Scans for the Attacker: Subverting Agentic LLM Security Operations in OT Networks](https://biackr0se.github.io/papers/rahmani-shield-ai-2026-accepted.pdf). *SHIELD-AI @ ECML PKDD 2026, Springer CCIS.* On a deployed agentic analyst in an industrial network, exposing the alert's source address to the agent made it pass a real OT address to its scan step in 52 of 100 analyst questions, and an end-to-end run then scanned the live PLC. With the matched fix, no scan executed in 100 trials.
 - Agentic Incident Response in IT/OT Critical Infrastructure: Reinforcement Learning and Cross-Domain Generalization. *CCSS 2026.*
 
