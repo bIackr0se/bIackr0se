@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Updater tests
+        run: python3 -m unittest discover -s tests
       - name: Recount merged pull requests
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
