@@ -712,5 +712,19 @@
 "o": "FreeOpcUa/opcua-asyncio",
 "d": "2026-12-17",
 "u": "https://github.com/FreeOpcUa/opcua-asyncio/pull/2161"
+},
+{
+"t": "fix(markdown-exfil): resolve reference images as CommonMark does",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-12-21",
+"u": "https://github.com/msoedov/agentic_security/pull/559"
+},
+{
+"t": "fix(pii): detect Rails secret_key_base values",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-12-21",
+"u": "https://github.com/msoedov/agentic_security/pull/561"
 }
 ]
