@@ -726,5 +726,26 @@
 "o": "msoedov/agentic_security",
 "d": "2026-12-21",
 "u": "https://github.com/msoedov/agentic_security/pull/561"
+},
+{
+"t": "fix(markdown-exfil): read the host of HTML images as browsers do",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-12-24",
+"u": "https://github.com/msoedov/agentic_security/pull/584"
+},
+{
+"t": "ixxat: install a filter without \"extended\" for both identifier types",
+"r": "python-can",
+"o": "hardbyte/python-can",
+"d": "2026-12-25",
+"u": "https://github.com/hardbyte/python-can/pull/2242"
+},
+{
+"t": "fix(markdown-exfil): split HTML image tags as browsers do",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-12-25",
+"u": "https://github.com/msoedov/agentic_security/pull/651"
 }
 ]
