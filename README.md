@@ -21,7 +21,7 @@ Other fixes make pymodbus send each UDP reply to the address the request came fr
 
 ## Mathematics
 
-The [step-echo sequence](https://oeis.org/A399492) starts with 0, 1, 3, 5, 8, 11. It jumps by 3 twice in a row. Look one step back each time and you get two different jumps, 2 and 3. My [proof](https://github.com/lefttosolve2/open-math-agents/pull/376533) uses this pattern to bound how often a jump can repeat. How fast the sequence grows remains open.
+Imagine a board game where every square you've visited helps decide how far you move next. The squares you land on follow a pattern called the [step-echo sequence](https://oeis.org/A399492). I [proved a limit on how often you can repeat a move](https://github.com/lefttosolve2/open-math-agents/pull/376533). How far you can travel as the game goes on is still an open question.
 
 I also contributed the [statement](https://github.com/lefttosolve2/open-math-agents/pull/8432) and [proof](https://github.com/lefttosolve2/open-math-agents/pull/13195) of a formula for counting dots in octagonal pyramids. I used AI agents to help write both arguments in Lean, which checks each step of a proof.
 
