@@ -19,6 +19,12 @@ I found and reported [3 vulnerabilities](#disclosed-and-fixed), including a flaw
 
 Other fixes make pymodbus send each UDP reply to the address the request came from and let TruffleHog scan Git diffs at shallow clone boundaries. [All merged pull requests](https://github.com/search?q=author%3AbIackr0se+is%3Apr+is%3Amerged+-user%3AbIackr0se&type=pullrequests)
 
+## Mathematics
+
+I use Lean 4 to check mathematical proofs. For the [step-echo sequence](https://oeis.org/A399492), I [proved a bound on how often the same gap can occur](https://github.com/lefttosolve2/open-math-agents/pull/376533) between consecutive terms. The conjecture about the sequence's growth remains open.
+
+I also contributed the [formal statement](https://github.com/lefttosolve2/open-math-agents/pull/8432) and [proof](https://github.com/lefttosolve2/open-math-agents/pull/13195) of Simon Plouffe's generating function for [octagonal pyramidal numbers](https://oeis.org/A002414). I used AI agents to help write both proofs.
+
 ## Research
 
 Of my 13 peer-reviewed papers, 10 are published and 3 are to appear.
