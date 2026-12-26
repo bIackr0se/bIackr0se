@@ -21,9 +21,9 @@ Other fixes make pymodbus send each UDP reply to the address the request came fr
 
 ## Mathematics
 
-Imagine a board game where every square you've visited helps decide how far you move next. The squares you land on follow a pattern called the [step-echo sequence](https://oeis.org/A399492). I [proved a limit on how often you can repeat a move](https://github.com/lefttosolve2/open-math-agents/pull/376533). How far you can travel as the game goes on is still an open question.
+I use Lean 4 to check mathematical proofs. For the [step-echo sequence](https://oeis.org/A399492), I [proved a bound on how often the same gap can occur](https://github.com/lefttosolve2/open-math-agents/pull/376533) between consecutive terms. The conjecture about the sequence's growth remains open.
 
-I also contributed the [statement](https://github.com/lefttosolve2/open-math-agents/pull/8432) and [proof](https://github.com/lefttosolve2/open-math-agents/pull/13195) of a formula for counting dots in octagonal pyramids. I used AI agents to help write both arguments in Lean, which checks each step of a proof.
+I also contributed the [formal statement](https://github.com/lefttosolve2/open-math-agents/pull/8432) and [proof](https://github.com/lefttosolve2/open-math-agents/pull/13195) of Simon Plouffe's generating function for [octagonal pyramidal numbers](https://oeis.org/A002414). I used AI agents to help write both proofs.
 
 ## Research
 
