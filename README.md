@@ -1,6 +1,6 @@
 <a href="https://biackr0se.github.io/"><img src="assets/header.svg" alt="Jaafer Rahmani. AI red teaming and security engineering." width="100%"></a>
 
-I found and reported [3 vulnerabilities](#disclosed-and-fixed), including a flaw in Spring AI that let one user read and delete other users' documents. My [107 merged upstream pull requests](https://github.com/search?q=author%3AbIackr0se+is%3Apr+is%3Amerged+-user%3AbIackr0se&type=pullrequests) span 16 projects, including PyRIT, cantools and Scapy. I have written [13 peer-reviewed papers](#research) with my coauthors.
+I found and reported [3 vulnerabilities](#disclosed-and-fixed), including a flaw in Spring AI that let one user read and delete other users' documents. My [108 merged upstream pull requests](https://github.com/search?q=author%3AbIackr0se+is%3Apr+is%3Amerged+-user%3AbIackr0se&type=pullrequests) span 16 projects, including PyRIT, cantools and Scapy. I have written [13 peer-reviewed papers](#research) with my coauthors.
 
 [Website](https://biackr0se.github.io/) · [Interactive story](https://biackr0se.github.io/story/) · [LinkedIn](https://www.linkedin.com/in/jaafer-rahmani/) · [ORCID](https://orcid.org/0009-0008-0975-2301) · [Email](mailto:jaafer.rahmani@owasp.org)
 

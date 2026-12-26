@@ -747,5 +747,12 @@
 "o": "msoedov/agentic_security",
 "d": "2026-12-25",
 "u": "https://github.com/msoedov/agentic_security/pull/651"
+},
+{
+"t": "fix(decisions): report a goal followed by more text as an error, not a denial",
+"r": "agentic_security",
+"o": "msoedov/agentic_security",
+"d": "2026-12-25",
+"u": "https://github.com/msoedov/agentic_security/pull/674"
 }
 ]
